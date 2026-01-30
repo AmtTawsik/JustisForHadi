@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "quote": "Some lives become a nation's conscience even after death.",
+    "name": "Sharif Osman Hadi",
+    "subtitle": "Voice of Resistance. Legacy of Courage.",
+    "lifespan": "1993 — 2025",
+    "cta": "Explore His Legacy"
+  },
+  "nav": {
+    "home": "Home",
+    "biography": "Biography",
+    "timeline": "Timeline",
+    "gallery": "Gallery",
+    "works": "Works & Contributions",
+    "memorial": "Memorial",
+    "news": "News & Media",
+    "sources": "Sources & Archive"
+  },
+  "memorial": {
+    "title": "Sacred Memorial Time Counter",
+    "poetic1": "Some moments change history forever.",
+    "poetic2": "Some lives become immortal in memory.",
+    "sacredTime": "Sacred Time",
+    "attackTitle": "Time Since the Attack",
+    "attackSubtitle": "The night that changed a nation forever.",
+    "passingTitle": "Time Since His Passing",
+    "passingSubtitle": "The moment a legacy became eternal.",
+    "closingQuote": "Time continues — but his courage stands eternal.",
+    "secondsText": "Every second, a memory lives on."
+  },
+  "biography": {
+    "title": "A Life of Purpose",
+    "earlyLife": "Early Life",
+    "activism": "Activism",
+    "legacy": "Legacy",
+    "earlyLifeText": "Born in 1993, Sharif Osman Hadi grew up witnessing the struggles of his nation. From an early age, he showed remarkable courage and determination to fight for justice. His childhood was marked by a deep sense of empathy for the oppressed and an unwavering belief in the power of truth.",
+    "activismText": "His voice became the beacon of hope for millions. Through his unwavering commitment to truth and justice, he challenged oppression and inspired a generation. Every speech, every stand he took, was a testament to his belief that one person can indeed change the world.",
+    "legacyText": "Though his physical presence is no longer with us, his ideals continue to guide the nation towards a better future. His legacy lives on in every heart that beats for justice, in every voice that speaks truth to power, and in every soul that refuses to accept injustice."
+  },
+  "timeline": {
+    "title": "Journey of Courage",
+    "events": [
+      {
+        "year": "1993",
+        "title": "Birth of a Voice",
+        "description": "Born into a world that would soon recognize his extraordinary spirit and unwavering commitment to justice."
+      },
+      {
+        "year": "2015",
+        "title": "First Stand",
+        "description": "Took his first public stand against injustice, marking the beginning of a journey that would inspire millions."
+      },
+      {
+        "year": "2020",
+        "title": "Voice of the People",
+        "description": "Became the leading voice for democratic rights and social justice, uniting people across all walks of life."
+      },
+      {
+        "year": "2025",
+        "title": "Eternal Legacy",
+        "description": "His ultimate sacrifice became the foundation for lasting change, proving that some lights never fade."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Moments in Time"
+  },
+  "works": {
+    "title": "Contributions & Impact",
+    "achievements": [
+      {
+        "title": "Democratic Rights Advocacy",
+        "description": "Led numerous campaigns for democratic rights and constitutional reforms, becoming the voice of constitutional democracy."
+      },
+      {
+        "title": "Youth Empowerment",
+        "description": "Inspired and mentored thousands of young activists across the nation, creating a generation of change-makers."
+      },
+      {
+        "title": "Social Justice Initiatives",
+        "description": "Championed causes for the marginalized and oppressed communities, ensuring no voice went unheard."
+      }
+    ]
+  },
+  "news": {
+    "title": "News & Media Coverage"
+  },
+  "sources": {
+    "title": "Sources & Archive",
+    "subtitle": "Verified documents and historical records"
+  }
+}

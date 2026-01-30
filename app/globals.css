@@ -1,26 +1,364 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Film grain overlay */
+.film-grain::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 25% 25%, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 3px, transparent 3px),
+    radial-gradient(circle at 75% 75%, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 3px, transparent 3px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.3;
+  animation: grain 8s steps(10) infinite;
+}
+
+/* Vignette effect */
+.vignette::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, transparent 60%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Heartbeat animation */
+.heartbeat {
+  animation: heartbeat 4s ease-in-out infinite;
+}
+
+/* Breathing animation */
+.breathing {
+  animation: breathing 6s ease-in-out infinite;
+}
+
+/* Memory blur effect */
+.memory-blur {
+  filter: blur(1px) grayscale(0.7);
+  transition: all 1s ease;
+}
+
+.memory-blur:hover {
+  filter: blur(0) grayscale(0.2);
+}
+
+/* Cinematic text */
+.cinematic-text {
+  background: linear-gradient(135deg, #ffffff 0%, #d4af37 50%, #ffffff 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-size: 200% 200% !important;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* Glow effect */
+.glow {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Memorial engraved text effect */
+.memorial-engraved {
+  text-shadow: 
+    0 1px 0 rgba(0,0,0,0.8),
+    0 2px 0 rgba(0,0,0,0.6),
+    0 3px 0 rgba(0,0,0,0.4),
+    0 0 20px rgba(212, 175, 55, 0.3);
+  letter-spacing: 0.05em;
+}
+
+/* Sacred heartbeat animation */
+.sacred-heartbeat {
+  animation: sacred-pulse 2.5s ease-in-out infinite;
+}
+
+/* Memory fade effect */
+.memory-fade {
+  animation: memory-transition 0.8s ease-out;
+}
+
+/* Milestone glow */
+.milestone-glow {
+  box-shadow: 
+    0 0 30px rgba(212, 175, 55, 0.6),
+    0 0 60px rgba(212, 175, 55, 0.4),
+    inset 0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+/* Candle flame animation */
+.candle-flame {
+  animation: flame-flicker 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.6));
+}
+
+/* Memorial timer box */
+.memorial-timer-box {
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.5s ease;
+}
+
+/* Light rays */
+.light-rays {
+  animation: light-sweep 20s linear infinite;
+  opacity: 0.3;
+}
+
+/* Memory particles */
+.memory-particle {
+  filter: blur(0.5px);
+}
+
+/* Mist drift */
+.mist-drift {
+  animation: mist-flow 30s ease-in-out infinite;
+}
+
+/* Sacred reveal animation */
+.sacred-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  animation: sacred-emerge 2s ease-out 0.5s forwards;
+}
+
+/* Memorial zoom */
+.memorial-zoom {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: memorial-reveal 2.5s ease-out 1s forwards;
+}
+
+/* Memorial ribbon */
+.memorial-ribbon {
+  position: relative;
+}
+
+.memorial-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 8px solid #374151;
+  transform: translateY(-50%);
+}
+
+.memorial-ribbon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid #374151;
+  transform: translateY(-50%);
+}
+
+/* Glow text effect */
+.glow-text {
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(212, 175, 55, 0.2);
+}
+
+/* Pulse animation for seconds */
+.pulse-seconds {
+  animation: pulse-seconds 1s ease-in-out infinite;
+}
+
+/* Fade in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ensure text visibility */
+h1, h2, h3, h4, h5, h6, p, span, div, button, a {
+  color: inherit !important;
+}
+
+/* Animations */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0) }
+  10% { transform: translate(-5%, -10%) }
+  20% { transform: translate(-15%, 5%) }
+  30% { transform: translate(7%, -25%) }
+  40% { transform: translate(-5%, 25%) }
+  50% { transform: translate(-15%, 10%) }
+  60% { transform: translate(15%, 0%) }
+  70% { transform: translate(0%, 15%) }
+  80% { transform: translate(3%, 35%) }
+  90% { transform: translate(-10%, 10%) }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+@keyframes breathing {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.01); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+}
+
+@keyframes pulse-seconds {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes memorial-heartbeat {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 0.9;
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.4),
+      0 0 20px rgba(212, 175, 55, 0.3);
+  }
+  50% { 
+    transform: scale(1.03); 
+    opacity: 1;
+    text-shadow: 
+      0 0 15px rgba(255, 255, 255, 0.6),
+      0 0 30px rgba(212, 175, 55, 0.4),
+      0 0 40px rgba(212, 175, 55, 0.2);
+  }
+}
+
+@keyframes sacred-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.9;
+    text-shadow: 
+      0 0 15px rgba(255, 255, 255, 0.5),
+      0 0 30px rgba(212, 175, 55, 0.4);
+  }
+  50% { 
+    transform: scale(1.02);
+    opacity: 1;
+    text-shadow: 
+      0 0 25px rgba(255, 255, 255, 0.7),
+      0 0 50px rgba(212, 175, 55, 0.5),
+      0 0 75px rgba(212, 175, 55, 0.3);
+  }
+}
+
+@keyframes memory-transition {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  25% { transform: scale(1.1) rotate(1deg); opacity: 1; }
+  50% { transform: scale(0.95) rotate(-1deg); opacity: 0.9; }
+  75% { transform: scale(1.05) rotate(0.5deg); opacity: 1; }
+}
+
+@keyframes light-sweep {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100vw) rotate(45deg); }
+}
+
+@keyframes memory-float {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+  25% { transform: translateY(-20px) translateX(5px); opacity: 0.4; }
+  50% { transform: translateY(-40px) translateX(-3px); opacity: 0.6; }
+  75% { transform: translateY(-60px) translateX(2px); opacity: 0.3; }
+  100% { transform: translateY(-80px) translateX(0px); opacity: 0; }
+}
+
+@keyframes mist-flow {
+  0%, 100% { transform: translateX(0px); opacity: 0.1; }
+  50% { transform: translateX(20px); opacity: 0.2; }
+}
+
+@keyframes sacred-emerge {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+@keyframes memorial-reveal {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #4b5563, #d4af37);
+  border-radius: 4px;
+}
+
+/* Focus styles */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
 }
